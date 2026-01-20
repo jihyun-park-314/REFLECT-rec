@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  reflect-rec-app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: reflect-rec-container
+    volumes:
+      - .:/app          # 로컬 코드를 컨테이너에 동기화
+      - ./data:/app/data # 데이터 폴더 별도 마운트
+    env_file:
+      - .env            # OPENAI_API_KEY 등 보관
+    tty: true           # 컨테이너 실행 유지
+    stdin_open: true
+    # deploy:           # GPU 사용 시 주석 해제
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]

@@ -1,0 +1,19 @@
+# 데이터 폴더 제외 (raw 및 preprocessed)
+data/raw/
+data/preprocessed/
+
+# 대용량 데이터 확장자 차단 (보험용)
+*.parquet
+*.csv
+*.zip
+*.tar.gz
+
+# Python 관련 불필요한 파일들
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# OS 관련 파일 (Mac)
+.DS_Store
